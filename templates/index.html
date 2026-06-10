@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Async-SpecGraph-RAG Experiment Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="header">
+    <h1>Async-SpecGraph-RAG Experiment Dashboard</h1>
+    <p class="subtitle">Live internal pipeline visualization for learning</p>
+  </header>
+
+  <section class="controls">
+    <input id="queryInput" type="text" placeholder="Who works at Acme Corp?" value="Who works at Acme Corp?">
+    <select id="modeSelect">
+      <option value="async-spec">async-spec</option>
+      <option value="sequential">sequential</option>
+    </select>
+    <input id="kInput" type="number" min="1" max="20" value="5" title="K draft tokens">
+    <button id="runBtn" class="btn primary">Run</button>
+    <span id="statusBadge" class="badge idle">idle</span>
+  </section>
+
+  <section class="pipeline-status">
+    <div class="step" id="stepGraph">
+      <span class="step-label">GraphWorker</span>
+      <span class="step-state" data-worker="graph">idle</span>
+    </div>
+    <div class="step-arrow">&#8594;</div>
+    <div class="step" id="stepDraft">
+      <span class="step-label">DraftWorker</span>
+      <span class="step-state" data-worker="draft">idle</span>
+    </div>
+    <div class="step-arrow">&#8594;</div>
+    <div class="step" id="stepVerify">
+      <span class="step-label">VerifyWorker</span>
+      <span class="step-state" data-worker="verify">idle</span>
+    </div>
+  </section>
+
+  <section class="metrics-bar">
+    <div class="metric"><span class="label">T_FT</span><span id="mTft">-</span>s</div>
+    <div class="metric"><span class="label">TPS</span><span id="mTps">-</span></div>
+    <div class="metric"><span class="label">alpha</span><span id="mAlpha">-</span></div>
+    <div class="metric"><span class="label">tokens</span><span id="mTokens">0</span></div>
+    <div class="metric"><span class="label">elapsed</span><span id="mElapsed">0</span>s</div>
+  </section>
+
+  <section class="panels">
+    <div class="panel" id="panelGraph">
+      <h2>Graph Context C_graph(t)</h2>
+      <div class="panel-meta">version: <span id="graphVersion">0</span></div>
+      <ul id="graphTriples" class="list"></ul>
+      <div id="graphCommunities" class="sub-block"></div>
+    </div>
+    <div class="panel" id="panelDraft">
+      <h2>Draft Blocks (M_d)</h2>
+      <div id="draftBlocks" class="list"></div>
+    </div>
+    <div class="panel" id="panelVerify">
+      <h2>Verification (M_t)</h2>
+      <div id="verifyLog" class="list"></div>
+    </div>
+    <div class="panel panel-wide" id="panelOutput">
+      <h2>Output Stream</h2>
+      <div id="outputStream" class="output-stream"></div>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <h2>Event Timeline</h2>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section class="explainer">
+    <button id="explainerToggle" class="btn">How it works</button>
+    <div id="explainerBody" class="explainer-body">
+      <p id="explainerText">Submit a query to see the async speculative Graph-RAG pipeline in action.</p>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

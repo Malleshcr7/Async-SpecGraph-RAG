@@ -1,0 +1,21 @@
+{
+  "entities": [
+    {"id": "e1", "name": "Alice Chen", "type": "Person", "aliases": ["Alice"]},
+    {"id": "e2", "name": "Acme Corp", "type": "Organization", "aliases": ["Acme"]},
+    {"id": "e3", "name": "Bob Smith", "type": "Person", "aliases": ["Bob"]},
+    {"id": "e4", "name": "GraphRAG Project", "type": "Project", "aliases": []}
+  ],
+  "relations": [
+    {"head": "e1", "relation": "works_at", "tail": "e2"},
+    {"head": "e3", "relation": "works_at", "tail": "e2"},
+    {"head": "e1", "relation": "leads", "tail": "e4"},
+    {"head": "e3", "relation": "contributes_to", "tail": "e4"}
+  ],
+  "communities": [
+    {
+      "id": "c1",
+      "members": ["e1", "e2", "e3", "e4"],
+      "summary": "Acme Corp engineering team working on GraphRAG Project led by Alice Chen with Bob Smith contributing."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+models:
+  draft: gemini-2.5-flash
+  target: gemini-2.5-flash
+  draft_temperature: 0.9
+  target_temperature: 0.2
+
+speculative:
+  k: 5
+  max_tokens: 256
+
+graph:
+  path: data/knowledge_graph.json
+  max_hops: 2
+  retrieval_delay_ms: 500
+  use_gemini_ner: false
+
+metrics:
+  log_file: null
+
+web:
+  host: 0.0.0.0
+  port: 5000
+  debug: true
